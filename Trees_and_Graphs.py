@@ -1,0 +1,35 @@
+#Leetcode 144. Binary Tree Preorder Traversal
+def preorderTraversal(self, root: TreeNode | None) -> list[int]:
+  result=[]
+  def dfs(node):
+    if node is None:
+      return result
+    result.append(node.val)
+    dfs(node.left)
+    dfs(node.right)
+  dfs(root)
+  return result
+
+#Leetcode 94. Binary Tree Inorder Traversal
+def inorderTraversal(self, root: TreeNode | None) -> list[int]:
+  result=[]
+  def helper(node):
+    if node is None:
+      return result
+    helper(node.left)
+    result.append(node.val)
+    helper(node.right)
+  helper(root)
+  return result
+
+#Leetcode 145. Binary Tree Postorder Traversal
+def postorderTraversal(self, root: TreeNode | None) -> list[int]:
+  result=[]
+  def helper(node):
+    if node is None:
+      return result
+    helper(node.left)
+    helper(node.right)
+    result.append(node.val)
+  helper(root)
+  return result
