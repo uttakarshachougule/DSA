@@ -33,3 +33,19 @@ def postorderTraversal(self, root: TreeNode | None) -> list[int]:
     result.append(node.val)
   helper(root)
   return result
+
+#150. Evaluate Reverse Polish Notation
+def evalRPN(self, tokens: list[str]) -> int:
+  stack = []
+  for t in tokens:
+    if t in "+-*/" and len(t) == 1:
+      b = stack.pop()  # second operand comes off first
+      a = stack.pop()
+      if t == "+": stack.append(a + b)
+      elif t == "-": stack.append(a - b)
+      elif t == "*": stack.append(a * b)
+      else: stack.append(int(a / b))
+    else:
+      stack.append(int(t))
+  return stack[0]
+
