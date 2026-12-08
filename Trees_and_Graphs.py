@@ -49,3 +49,20 @@ def evalRPN(self, tokens: list[str]) -> int:
       stack.append(int(t))
   return stack[0]
 
+
+# Ldeetcode 102. Binary Tree Level Order Traversal
+def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
+        result=[]
+        def helper (node,level):
+            if node is None:
+                return 
+            if len(result)==level:
+                result.append([])            
+            result[level].append(node.val)
+
+            helper(node.left,level +1)
+            helper(node.right,level+1)
+        helper(root,0)
+
+        return result
+
