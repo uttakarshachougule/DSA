@@ -66,3 +66,13 @@ def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
 
         return result
 
+#leetcode 104. Maximum Depth of Binary Tree
+def maxDepth(self, root: TreeNode | None) -> int:
+        def helper(node):
+            if node==None:
+                return 0
+            l=helper(node.left)
+            r=helper(node.right)
+            t=max(l,r)+1 
+            return t                  
+        return helper(root)
